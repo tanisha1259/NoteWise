@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NoteWise</title>
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "dark",
+      mindmap: {
+        direction: "LR"   // 🔥 THIS IS THE KEY
+      }
+    });
+    window._mermaid = mermaid;
+  </script>
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <div id="layout-container">
+
+    <!-- LEFT PANEL -->
+    <aside id="left-panel">
+
+      <!-- UPLOAD AREA -->
+      <section id="upload-area">
+        <div class="panel-header">
+          <h3>Source</h3>
+        </div>
+
+        <div class="upload-row">
+          <input id="fileInput" type="file" class="upload-input" multiple />
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="glass-btn" onclick="uploadFiles()">Upload</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILES AREA -->
+      <section id="files-area">
+        <div class="subheader" style="margin-top:4px;">Uploaded documents</div>
+        <div id="sources-list" class="sources-list"></div>
+      </section>
+
+      <!-- SESSIONS AREA -->
+      <section id="session-area">
+        <div class="panel-header">
+          <h3>Sessions</h3>
+        </div>
+        <div id="sessions-list" class="sessions-list"></div>
+      </section>
+
+    </aside>
+
+    <!-- MIDDLE PANEL -->
+    <main id="middle-panel">
+      <div class="panel-header">
+        <h3>Chat</h3>
+      </div>
+
+      <div id="chat-area" class="chat-area"></div>
+
+      <form id="chat-form" class="chat-form" onsubmit="submitChat(event)">
+        <input id="question" class="chat-input"
+               placeholder="Ask something…" autocomplete="off" />
+        <button class="chat-send" type="submit">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside id="right-panel">
+
+      <!-- 🔥 RESIZE HANDLE (NEW) -->
+      <div id="right-resize-handle"></div>
+
+      <div id="tools-grid-wrap">
+        <div class="panel-header">
+          <h3>Tools</h3>
+        </div>
+
+        <div id="tool-grid" class="tool-grid">
+          <div class="tool-card" onclick="openTool('mindmap')">
+            <h4>Mindmap</h4><p>Visual structure</p>
+          </div>
+          <div class="tool-card" onclick="openTool('quiz')">
+            <h4>Quiz</h4><p>MCQs</p>
+          </div>
+          <div class="tool-card" onclick="openTool('flashcards')">
+            <h4>Flashcards</h4><p>Revise</p>
+          </div>
+          <div class="tool-card" onclick="openTool('definitions')">
+            <h4>Definitions</h4><p>Glossary</p>
+          </div>
+          <div class="tool-card" onclick="openTool('cheatsheet')">
+            <h4>Cheatsheet</h4><p>One-pager</p>
+          </div>
+          <div class="tool-card" onclick="openTool('interview')">
+            <h4>Interview</h4><p>Placement prep</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tool-view" style="display:none;">
+        <div style="margin-bottom:12px;">
+          <button class="glass-btn" onclick="closeToolView()">← Back to Tools</button>
+        </div>
+        <div id="tool-content" class="tool-content"></div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- JS -->
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/quiz.js"></script>
+  <script src="/static/js/flashcards.js"></script>
+  <script src="/static/js/srs.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+flask
+requests
+python-dotenv
+sentence-transformers
+faiss-cpu      # or omit if you use numpy fallback; be careful with numpy version
+numpy<2        # if you use older faiss builds, prefer numpy<2
+PyMuPDF        # for PDF text extraction (fits your OCR pipeline)
+pytesseract    # for image OCR (Tesseract must be installed on system)
+python-pptx    # optional if you want pptx extraction
