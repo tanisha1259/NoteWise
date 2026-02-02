@@ -62,7 +62,7 @@ The system follows a modular pipeline:
 
 ---
 
-## 💻 Hardware & Deployment
+## Hardware & Deployment
 
 - Runs entirely on a local machine  
 - GPU optional (CPU-supported pipeline)  
